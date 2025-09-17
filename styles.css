@@ -1,0 +1,300 @@
+:root {
+    --gold-color: #d4af37;
+    --dark-overlay: rgba(0, 0, 0, 0.4);
+}
+
+body {
+    font-family: 'Georgia', serif;
+}
+
+.hero-section {
+    height: 100vh;
+    background: linear-gradient(var(--dark-overlay), var(--dark-overlay)), 
+                url('./img/fondo.jpeg') center/cover no-repeat;
+    position: relative;
+    color: white;
+}
+
+.hero-overlay {
+    background: linear-gradient(135deg, rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.3));
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+.navbar-custom {
+    background: transparent !important;
+    transition: all 0.3s ease;
+    z-index: 1000;
+}
+
+.navbar-custom.scrolled {
+    background: rgba(0, 0, 0, 0.9) !important;
+    backdrop-filter: blur(10px);
+}
+
+.navbar-brand-custom {
+    color: var(--gold-color) !important;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 1.5rem;
+    line-height: 1.2;
+}
+
+.navbar-nav .nav-link {
+    color: white !important;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 0.95rem;
+    position: relative;
+    transition: all 0.3s ease;
+    margin: 0 10px;
+}
+
+.navbar-nav .nav-link:hover {
+    color: var(--gold-color) !important;
+}
+
+.navbar-nav .nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 0;
+    height: 1px;
+    background: var(--gold-color);
+    transition: all 0.3s ease;
+    transform: translateX(-50%);
+}
+
+.navbar-nav .nav-link:hover::after {
+    width: 100%;
+}
+
+.navbar-toggler {
+    border: none;
+    padding: 0;
+}
+
+.navbar-toggler:focus {
+    box-shadow: none;
+}
+
+.navbar-toggler-icon {
+    background-image: none;
+    width: 25px;
+    height: 20px;
+    position: relative;
+}
+
+.navbar-toggler-icon::before,
+.navbar-toggler-icon::after,
+.navbar-toggler-icon {
+    background: white;
+    height: 3px;
+    transition: all 0.3s ease;
+}
+
+.navbar-toggler-icon::before,
+.navbar-toggler-icon::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    width: 100%;
+}
+
+.navbar-toggler-icon::before {
+    top: -8px;
+}
+
+.navbar-toggler-icon::after {
+    bottom: -8px;
+}
+
+.hero-content {
+    z-index: 10;
+    position: relative;
+}
+
+.hero-subtitle {
+    color: var(--gold-color);
+    font-style: italic;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    font-size: 1.2rem;
+}
+
+.hero-title {
+    font-size: 4.5rem;
+    font-weight: normal;
+    text-transform: uppercase;
+    letter-spacing: 5px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+    line-height: 1.2;
+}
+
+.hero-description {
+    color: var(--gold-color);
+    font-style: italic;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-size: 1.8rem;
+}
+
+.btn-custom {
+    background: transparent;
+    border: 2px solid var(--gold-color);
+    color: var(--gold-color);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 1rem;
+    padding: 15px 40px;
+    transition: all 0.3s ease;
+}
+
+.btn-custom:hover {
+    background: var(--gold-color);
+    color: black;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(212, 175, 55, 0.3);
+}
+
+.scroll-indicator {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+}
+
+.scroll-arrow {
+    width: 30px;
+    height: 30px;
+    border-right: 2px solid var(--gold-color);
+    border-bottom: 2px solid var(--gold-color);
+    transform: rotate(45deg);
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+    0%, 50%, 100% { 
+        transform: translateX(-50%) rotate(45deg) translateY(0); 
+    }
+    25% { 
+        transform: translateX(-50%) rotate(45deg) translateY(-10px); 
+    }
+}
+
+.floating-elements {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.floating-element {
+    position: absolute;
+    background: rgba(212, 175, 55, 0.1);
+    border-radius: 50%;
+    animation: float 20s infinite linear;
+}
+
+.floating-element:nth-child(1) {
+    width: 80px;
+    height: 80px;
+    left: 10%;
+    animation-delay: -5s;
+}
+
+.floating-element:nth-child(2) {
+    width: 60px;
+    height: 60px;
+    left: 20%;
+    animation-delay: -10s;
+}
+
+.floating-element:nth-child(3) {
+    width: 40px;
+    height: 40px;
+    left: 80%;
+    animation-delay: -15s;
+}
+
+@keyframes float {
+    0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+    10% { opacity: 1; }
+    90% { opacity: 1; }
+    100% { transform: translateY(-100px) rotate(360deg); opacity: 0; }
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+    .hero-title {
+        font-size: 2.5rem;
+        letter-spacing: 3px;
+    }
+
+    .hero-subtitle {
+        font-size: 1rem;
+        letter-spacing: 2px;
+    }
+
+    .hero-description {
+        font-size: 1.3rem;
+        letter-spacing: 1px;
+    }
+
+    .btn-custom {
+        padding: 12px 30px;
+        font-size: 0.9rem;
+    }
+
+    .navbar-brand-custom {
+        font-size: 1.2rem;
+    }
+}
+
+/* Parallax effect */
+.parallax-element {
+    transition: transform 0.1s ease-out;
+}
+
+/* Hero content fade out on scroll */
+.hero-content {
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.hero-content.fade-out {
+    opacity: 0;
+    transform: translateY(-50px);
+}
+
+/* Ensure sections don't overlap */
+.section-content {
+    position: relative;
+    z-index: 100;
+    background: inherit;
+}
+
+/* Custom navbar collapse for mobile */
+.navbar-collapse {
+    background: rgba(0, 0, 0, 0.95);
+    margin: 15px -15px 0;
+    padding: 20px 15px;
+    border-radius: 5px;
+}
+
+@media (min-width: 992px) {
+    .navbar-collapse {
+        background: transparent;
+        margin: 0;
+        padding: 0;
+    }
+}
